@@ -6,7 +6,7 @@ metadata:
   labels:
     project: roboshop
     component: mongodb
-    env: dev
+    tier: database
 spec:
   replicas: 1
   #  this replicas for which match pod label have this k8s apply deployment
@@ -14,17 +14,38 @@ spec:
     matchLabels:
       project: roboshop
       component: mongodb
-      env: dev
+      tier: database
 #      this actual pod who's those having labels
   template:
     metadata:
       labels:
         project: roboshop
         component: mongodb
-        env: dev
+        tier: database
     spec:
       containers:
         - name: mongodb
           image: yeshwanthgosi/mongodb:v1
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb
+  namespace: roboshop
+  labels:
+    project: roboshop
+    component: mongodb
+    tier: database
+spec:
+  type: ClusterIP
+  selector:
+    project: roboshop
+    component: mongodb
+    tier: database
+  ports:
+    - port: 27017 #service port
+      targetPort: 27017  # container port
+
 
 
