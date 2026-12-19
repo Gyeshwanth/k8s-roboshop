@@ -6,7 +6,7 @@ metadata:
   labels:
     project: roboshop
     tier: app
-    component: catalgoue
+    component: catalogue
 data:
     MONGO: "true"
     MONGO_URL: "mongodb://mongo:27017/catalogue"
@@ -19,13 +19,13 @@ metadata:
   labels:
     project: roboshop
     tier: app
-    component: catalgoue
+    component: catalogue
 spec:
   selector:
     matchLabels:
       project: roboshop
       tier: app
-      component: catalgoue
+      component: catalogue
   template:
     metadata:
       labels:
@@ -34,7 +34,7 @@ spec:
         component: catalogue
     spec:
       containers:
-        - name: catalgoue
+        - name: catalogue
           image: yeshwanthgosi/catalogue:v1
 
 ---
