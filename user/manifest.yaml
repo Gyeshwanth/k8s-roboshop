@@ -8,7 +8,7 @@ metadata:
     tier: app
     component: user
 data:
-    MONGO: true
+    MONGO: "true"
     REDIS_URL: "redis://redis:6379"
     MONGO_URL: "mongodb://mongodb:27017/users"
 ---
