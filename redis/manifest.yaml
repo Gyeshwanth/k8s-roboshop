@@ -23,7 +23,7 @@ spec:
     spec:
       containers:
         - name: redis
-          image: yeshwanthgosi/redis:v1
+          image: redis:7.0
 
 ---
 apiVersion: v1
