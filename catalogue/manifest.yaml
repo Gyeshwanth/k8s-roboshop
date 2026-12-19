@@ -1,0 +1,64 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: roboshop
+  name: catalogue
+  labels:
+    project: roboshop
+    tier: app
+    component: catalgoue
+data:
+    MONGO: "true"
+    MONGO_URL: "mongodb://mongo:27017/catalogue"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalogue
+  namespace: roboshop
+  labels:
+    project: roboshop
+    tier: app
+    component: catalgoue
+spec:
+  selector:
+    matchLabels:
+      project: roboshop
+      tier: app
+      component: catalgoue
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        tier: app
+        component: catalogue
+    spec:
+      containers:
+        - name: catalgoue
+          image: yeshwanthgosi/catalogue:v1
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalogue
+  namespace: roboshop
+  labels:
+    project: roboshop
+    tier: app
+    component: catalogue
+spec:
+  selector:
+    project: roboshop
+    tier: app
+    component: catalogue
+  ports:
+    - port: 8080
+      targetPort: 8080
+
+
+
+
+
+
+
