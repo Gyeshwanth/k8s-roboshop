@@ -1,3 +1,15 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mysql
+  labels:
+    project: roboshop
+    component: mysql
+    tier: database
+type: Opaque
+data:
+  MYSQL_ROOT_PASSWORD: "Um9ib1Nob3BAMQ=="
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -26,7 +38,9 @@ spec:
       containers:
         - name: mysql
           image: yeshwanthgosi/mysql:v1
-
+          envFrom:
+            - secretRef:
+                name: mysql
 ---
 apiVersion: v1
 kind: Service
