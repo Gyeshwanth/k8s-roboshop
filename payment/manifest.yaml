@@ -1,0 +1,65 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: payment
+  namespace: roboshop
+  labels:
+    project: roboshop
+    tier: app
+    component: payment
+data:
+    CART_HOST: "cart"
+    CART_PORT: "8080"
+    USER_HOST: "user"
+    USER_PORT: "8080"
+    AMQP_HOST: "rabbitmq"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment
+  namespace: roboshop
+  labels:
+    project: roboshop
+    tier: app
+    component: payment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      project: roboshop
+      tier: app
+      component: payment
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        tier: app
+        component: payment
+    spec:
+      containers:
+        - name: payment
+          image: yeshwanthgosi/payment:v1
+          envFrom:
+            - configMapRef:
+                name: payment
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: payment
+  labels:
+    project: roboshop
+    tier: app
+    component: payment
+spec:
+  selector:
+    project: roboshop
+    tier: app
+    component: payment
+  ports:
+    - port: 8080
+      targetPort: 8080
+
+
+
