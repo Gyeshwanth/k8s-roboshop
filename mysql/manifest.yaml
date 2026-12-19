@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql
+  namespace: roboshop
+  labels:
+    project: roboshop
+    component: mysql
+    tier: database
+spec:
+  replicas: 1
+  #  this replicas for which match pod label have this k8s apply deployment
+  selector:
+    matchLabels:
+      project: roboshop
+      component: mysql
+      tier: database
+  #      this actual pod who's those having labels
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        component: mysql
+        tier: database
+    spec:
+      containers:
+        - name: mysql
+          image: yeshwanthgosi/mysql:v1
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql
+  namespace: roboshop
+  labels:
+    project: roboshop
+    component: mysql
+    tier: database
+spec:
+  type: ClusterIP
+  selector:
+    project: roboshop
+    component: mysql
+    tier: database
+  ports:
+    - protocol: TCP
+      port: 3306 #service port
+      targetPort: 3306  # container port
+
+
+
