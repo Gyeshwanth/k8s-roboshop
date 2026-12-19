@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongodb
+  namespace: roboshop
+  labels:
+    project: roboshop
+    component: mongodb
+    env: dev
+spec:
+  replicas: 1
+  #  this replicas for which match pod label have this k8s apply deployment
+  selector:
+    matchLabels:
+      project: roboshop
+      component: mongodb
+      env: dev
+#      this actual pod who's those having labels
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        component: mongodb
+        env: dev
+    spec:
+      containers:
+        - name: mongodb
+          image: yeshwanthgosi/mongodb:v1
+
+
